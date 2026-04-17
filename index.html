@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chilli Barn — Luxury Wedding Venue</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { 900: '#0a0a08', 800: '#0f0f0d', 700: '#141412', 600: '#1a1a17', 500: '#22221e' },
+                        cream: { 50: '#faf7f2', 100: '#f5f0e8', 200: '#e8ddd0', 300: '#d4c5b0', 400: '#c0ad94', 500: '#a89578' },
+                        gold: { 300: '#e0c882', 400: '#d4af37', 500: '#c9a96e', 600: '#b8944a', 700: '#9a7a3a' },
+                        warm: { 700: '#3a3530', 800: '#2a2622', 900: '#1e1b18' }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a08; color: #f5f0e8; overflow-x: hidden; }
+        .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a08; }
+        ::-webkit-scrollbar-thumb { background: #c9a96e; border-radius: 3px; }
+
+        /* Animations */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideLeft { from { transform: translateX(0); } to { transform: translateX(100%); } }
+        @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes pulse-gold { 0%, 100% { box-shadow: 0 0 15px rgba(201,169,110,0.3); } 50% { box-shadow: 0 0 30px rgba(201,169,110,0.6); } }
+        @keyframes heroZoom { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
+
+        .animate-fade-up { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-fade-in { animation: fadeIn 0.6s ease forwards; }
+        .animate-scale-in { animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Hero BG zoom */
+        .hero-bg { animation: heroZoom 20s ease-in-out infinite alternate; }
+
+        /* Gold shimmer text */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #c9a96e 0%, #e0c882 25%, #d4af37 50%, #e0c882 75%, #c9a96e 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        /* Glass */
+        .glass-dark { background: rgba(20, 20, 18, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(201, 169, 110, 0.1); }
+        .glass-card { background: rgba(26, 26, 23, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(201, 169, 110, 0.12); }
+        .glass-light { background: rgba(245, 240, 232, 0.05); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(201, 169, 110, 0.08); }
+
+        /* Hover lift */
+        .hover-lift { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 20px rgba(201,169,110,0.1); }
+
+        /* Image zoom on hover */
+        .img-zoom { overflow: hidden; }
+        .img-zoom img { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .img-zoom:hover img { transform: scale(1.08); }
+
+        /* Button glow */
+        .btn-gold { position: relative; overflow: hidden; transition: all 0.3s ease; }
+        .btn-gold::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transition: left 0.5s; }
+        .btn-gold:hover::before { left: 100%; }
+        .btn-gold:hover { box-shadow: 0 0 25px rgba(201,169,110,0.4); }
+
+        /* Mobile menu */
+        .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .mobile-menu.open { transform: translateX(0); }
+        .mobile-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+
+        /* Gallery lightbox */
+        .lightbox { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .lightbox.open { opacity: 1; pointer-events: auto; }
+
+        /* Testimonial carousel */
+        .testimonial-track { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* Parallax */
+        .parallax-section { background-attachment: fixed; background-size: cover; background-position: center; }
+
+        @media (max-width: 768px) {
+            .parallax-section { background-attachment: scroll; }
+        }
+
+        /* Pricing highlight */
+        .pricing-highlight { animation: pulse-gold 3s ease-in-out infinite; }
+
+        /* Separator */
+        .gold-line { width: 60px; height: 2px; background: linear-gradient(90deg, transparent, #c9a96e, transparent); }
+
+        /* Selection */
+        ::selection { background: rgba(201,169,110,0.3); color: #f5f0e8; }
+
+        /* Toast */
+        .toast { transform: translateY(100px); opacity: 0; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .toast.show { transform: translateY(0); opacity: 1; }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-full border border-gold-500/40 flex items-center justify-center group-hover:border-gold-500 transition-colors duration-300">
+                <i data-lucide="flower-2" class="w-5 h-5 text-gold-500"></i>
+            </div>
+            <div>
+                <span class="font-serif text-xl font-semibold text-cream-100 tracking-wide">Chilli Barn</span>
+                <span class="block text-[10px] uppercase tracking-[0.25em] text-gold-500/70">Wedding Venue</span>
+            </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-8">
+            <a href="#home" class="text-sm font-light text-cream-300 hover:text-gold-500 transition-colors duration-300">Home</a>
+            <a href="#about" class="text-sm font-light text-cream-300 hover:text-gold-500 transition-colors duration-300">About</a>
+            <a href="#services" class="text-sm font-light text-cream-300 hover:text-gold-500 transition-colors duration-300">Weddings</a>
+            <a href="#events" class="text-sm font-light text-cream-300 hover:text-gold-500 transition-colors duration-300">Events</a>
+            <a href="#gallery" class="text-sm font-light text-cream-300 hover:text-gold-500 transition-colors duration-300">Gallery</a>
+            <a href="#pricing" class="text-sm font-light text-cream-300 hover:text-gold-500 transition-colors duration-300">Pricing</a>
+            <a href="#contact" class="text-sm font-light text-cream-300 hover:text-gold-500 transition-colors duration-300">Contact</a>
+        </nav>
+
+        <!-- CTA + Hamburger -->
+        <div class="flex items-center gap-4">
+            <a href="#contact" class="hidden md:inline-flex btn-gold bg-gold-500 text-dark-900 px-6 py-2.5 rounded-full text-sm font-medium hover:bg-gold-400 transition-colors">
+                Book a Viewing
+            </a>
+            <button id="menuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full border border-cream-300/20 hover:border-gold-500/50 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5 text-cream-100" id="menuIcon"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Overlay -->
+<div id="mobileOverlay" class="mobile-overlay fixed inset-0 bg-black/60 z-50"></div>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-[85%] max-w-sm h-full z-50 glass-dark flex flex-col">
+    <div class="flex items-center justify-between p-6 border-b border-gold-500/10">
+        <span class="font-serif text-lg text-cream-100">Menu</span>
+        <button id="menuClose" class="w-10 h-10 flex items-center justify-center rounded-full border border-cream-300/20 hover:border-gold-500/50 transition-colors">
+            <i data-lucide="x" class="w-5 h-5 text-cream-100"></i>
+        </button>
+    </div>
+    <nav class="flex-1 flex flex-col p-6 gap-1">
+        <a href="#home" class="mobile-link text-2xl font-serif text-cream-200 hover:text-gold-500 py-3 border-b border-cream-300/5 transition-colors">Home</a>
+        <a href="#about" class="mobile-link text-2xl font-serif text-cream-200 hover:text-gold-500 py-3 border-b border-cream-300/5 transition-colors">About</a>
+        <a href="#services" class="mobile-link text-2xl font-serif text-cream-200 hover:text-gold-500 py-3 border-b border-cream-300/5 transition-colors">Weddings</a>
+        <a href="#events" class="mobile-link text-2xl font-serif text-cream-200 hover:text-gold-500 py-3 border-b border-cream-300/5 transition-colors">Events</a>
+        <a href="#gallery" class="mobile-link text-2xl font-serif text-cream-200 hover:text-gold-500 py-3 border-b border-cream-300/5 transition-colors">Gallery</a>
+        <a href="#pricing" class="mobile-link text-2xl font-serif text-cream-200 hover:text-gold-500 py-3 border-b border-cream-300/5 transition-colors">Pricing</a>
+        <a href="#contact" class="mobile-link text-2xl font-serif text-cream-200 hover:text-gold-500 py-3 border-b border-cream-300/5 transition-colors">Contact</a>
+    </nav>
+    <div class="p-6">
+        <a href="#contact" class="mobile-link btn-gold block text-center bg-gold-500 text-dark-900 px-6 py-3 rounded-full font-medium hover:bg-gold-400 transition-colors">
+            Book a Viewing
+        </a>
+    </div>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+    <!-- BG Image -->
+    <div class="absolute inset-0">
+        <img src="https://picsum.photos/seed/weddingbarn-hero/1920/1080.jpg" alt="Wedding Venue" class="hero-bg w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-900 via-dark-900/85 to-dark-900/50"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-dark-900/40"></div>
+    </div>
+
+    <!-- Decorative -->
+    <div class="absolute top-20 right-20 w-72 h-72 bg-gold-500/5 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 bg-gold-600/5 rounded-full blur-[150px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div>
+                <div class="animate-fade-up" style="animation-delay: 0.2s; opacity: 0;">
+                    <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-6">
+                        <span class="w-8 h-[1px] bg-gold-500"></span>
+                        Luxury Wedding Venue
+                    </span>
+                </div>
+
+                <h1 class="animate-fade-up font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-medium leading-[1.05] tracking-tight mb-6" style="animation-delay: 0.4s; opacity: 0;">
+                    Celebrate Your<br>
+                    <span class="gold-shimmer">Dream Wedding</span><br>
+                    in Timeless Elegance
+                </h1>
+
+                <p class="animate-fade-up text-lg md:text-xl font-light text-cream-400 leading-relaxed mb-10 max-w-lg" style="animation-delay: 0.6s; opacity: 0;">
+                    A breathtaking countryside venue crafted for unforgettable moments. Where rustic charm meets refined luxury.
+                </p>
+
+                <div class="animate-fade-up flex flex-wrap gap-4" style="animation-delay: 0.8s; opacity: 0;">
+                    <a href="#contact" class="btn-gold bg-gold-500 text-dark-900 px-8 py-4 rounded-full text-sm font-semibold hover:bg-gold-400 transition-all inline-flex items-center gap-2">
+                        Book a Viewing
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#about" class="border border-cream-300/20 text-cream-100 px-8 py-4 rounded-full text-sm font-medium hover:border-gold-500/50 hover:text-gold-500 transition-all inline-flex items-center gap-2">
+                        Explore Venue
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="animate-fade-up mt-14 flex gap-10" style="animation-delay: 1s; opacity: 0;">
+                    <div>
+                        <span class="font-serif text-3xl font-semibold text-gold-500">500+</span>
+                        <p class="text-xs text-cream-500 mt-1 uppercase tracking-wider">Weddings Hosted</p>
+                    </div>
+                    <div>
+                        <span class="font-serif text-3xl font-semibold text-gold-500">12</span>
+                        <p class="text-xs text-cream-500 mt-1 uppercase tracking-wider">Years of Excellence</p>
+                    </div>
+                    <div>
+                        <span class="font-serif text-3xl font-semibold text-gold-500">4.9</span>
+                        <p class="text-xs text-cream-500 mt-1 uppercase tracking-wider">Star Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image -->
+            <div class="hidden lg:block animate-fade-up" style="animation-delay: 0.6s; opacity: 0;">
+                <div class="relative">
+                    <div class="img-zoom rounded-2xl overflow-hidden border border-gold-500/15 shadow-2xl">
+                        <img src="https://picsum.photos/seed/couple-romantic-barn/700/900.jpg" alt="Romantic couple" class="w-full h-[550px] object-cover">
+                    </div>
+                    <!-- Floating card -->
+                    <div class="absolute -bottom-6 -left-6 glass-card rounded-2xl p-5 animate-float">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-gold-500/10 flex items-center justify-center">
+                                <i data-lucide="heart" class="w-6 h-6 text-gold-500"></i>
+                            </div>
+                            <div>
+                                <p class="font-serif text-cream-100 font-medium">Perfect Day</p>
+                                <p class="text-xs text-cream-500">Guaranteed magic</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative border -->
+                    <div class="absolute -top-4 -right-4 w-32 h-32 border-t-2 border-r-2 border-gold-500/20 rounded-tr-2xl"></div>
+                    <div class="absolute -bottom-4 -left-4 w-32 h-32 border-b-2 border-l-2 border-gold-500/20 rounded-bl-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-up" style="animation-delay: 1.2s; opacity: 0;">
+        <div class="flex flex-col items-center gap-2">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-cream-500">Scroll</span>
+            <div class="w-[1px] h-8 bg-gradient-to-b from-gold-500 to-transparent"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about" class="py-24 md:py-32 relative">
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-500/20 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- Image -->
+            <div class="reveal relative">
+                <div class="img-zoom rounded-2xl overflow-hidden">
+                    <img src="https://picsum.photos/seed/rustic-barn-outdoor/800/1000.jpg" alt="Our Venue" class="w-full h-[500px] lg:h-[600px] object-cover">
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-gold-500 text-dark-900 rounded-2xl p-6 text-center">
+                    <span class="font-serif text-4xl font-bold block">12</span>
+                    <span class="text-xs uppercase tracking-wider font-medium">Years</span>
+                </div>
+                <div class="absolute top-6 left-6 glass-card rounded-xl px-4 py-3">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-gold-500"></i>
+                        <span class="text-sm text-cream-200">Countryside, Kent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div>
+                <div class="reveal">
+                    <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-4">
+                        <span class="w-8 h-[1px] bg-gold-500"></span>
+                        About Us
+                    </span>
+                </div>
+                <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-medium tracking-tight mb-6">
+                    A Venue Like<br><span class="text-gold-500">No Other</span>
+                </h2>
+                <div class="reveal reveal-delay-2 gold-line mb-8"></div>
+                <p class="reveal reveal-delay-2 text-cream-400 font-light leading-relaxed mb-6">
+                    Nestled in the rolling countryside of Kent, The Chilli Barn is a restored 18th-century barn that seamlessly blends rustic charm with contemporary luxury. Every detail has been thoughtfully curated to create an atmosphere of warmth, intimacy, and grandeur.
+                </p>
+                <p class="reveal reveal-delay-3 text-cream-500 font-light leading-relaxed mb-10">
+                    From our manicured gardens to our hand-finished interiors, we provide the perfect canvas for your love story. Our dedicated team ensures every moment is flawlessly executed, leaving you free to savour every second of your special day.
+                </p>
+                <div class="reveal reveal-delay-3 flex flex-wrap gap-8 mb-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/10 flex items-center justify-center">
+                            <i data-lucide="trees" class="w-5 h-5 text-gold-500"></i>
+                        </div>
+                        <span class="text-sm text-cream-300">15 Acre Estate</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/10 flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5 text-gold-500"></i>
+                        </div>
+                        <span class="text-sm text-cream-300">Up to 300 Guests</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/10 flex items-center justify-center">
+                            <i data-lucide="bed-double" class="w-5 h-5 text-gold-500"></i>
+                        </div>
+                        <span class="text-sm text-cream-300">On-site Accommodation</span>
+                    </div>
+                </div>
+                <a href="#" class="reveal reveal-delay-4 btn-gold inline-flex items-center gap-2 bg-gold-500 text-dark-900 px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-gold-400 transition-all">
+                    Learn More
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services" class="py-24 md:py-32 bg-dark-800 relative">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.03),transparent_70%)]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <span class="reveal inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-4">
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+                Our Services
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+            </span>
+            <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-medium tracking-tight mb-4">
+                What We <span class="text-gold-500">Offer</span>
+            </h2>
+            <p class="reveal reveal-delay-2 text-cream-500 font-light max-w-2xl mx-auto">
+                From intimate ceremonies to grand celebrations, we tailor every experience to your vision.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="reveal reveal-delay-1 group relative rounded-2xl overflow-hidden h-[420px] hover-lift cursor-pointer">
+                <img src="https://picsum.photos/seed/wedding-ceremony-outdoor/600/800.jpg" alt="Wedding Ceremonies" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                    <div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/20 flex items-center justify-center mb-4 group-hover:bg-gold-500/20 transition-colors">
+                        <i data-lucide="heart-handshake" class="w-6 h-6 text-gold-500"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-cream-100 mb-2">Wedding Ceremonies</h3>
+                    <p class="text-sm text-cream-400 font-light leading-relaxed">Beautiful indoor and outdoor ceremony spaces for your perfect "I do" moment.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="reveal reveal-delay-2 group relative rounded-2xl overflow-hidden h-[420px] hover-lift cursor-pointer">
+                <img src="https://picsum.photos/seed/reception-dinner-party/600/800.jpg" alt="Reception Events" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                    <div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/20 flex items-center justify-center mb-4 group-hover:bg-gold-500/20 transition-colors">
+                        <i data-lucide="wine" class="w-6 h-6 text-gold-500"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-cream-100 mb-2">Reception Events</h3>
+                    <p class="text-sm text-cream-400 font-light leading-relaxed">Elegant dining and dancing under the stars in our stunning barn setting.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="reveal reveal-delay-3 group relative rounded-2xl overflow-hidden h-[420px] hover-lift cursor-pointer">
+                <img src="https://picsum.photos/seed/private-celebration-garden/600/800.jpg" alt="Private Celebrations" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                    <div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/20 flex items-center justify-center mb-4 group-hover:bg-gold-500/20 transition-colors">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-gold-500"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-cream-100 mb-2">Private Celebrations</h3>
+                    <p class="text-sm text-cream-400 font-light leading-relaxed">Milestones, anniversaries, and birthdays in an intimate, luxurious setting.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="reveal reveal-delay-4 group relative rounded-2xl overflow-hidden h-[420px] hover-lift cursor-pointer">
+                <img src="https://picsum.photos/seed/corporate-event-elegant/600/800.jpg" alt="Corporate Events" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                    <div class="w-12 h-12 rounded-full bg-gold-500/10 border border-gold-500/20 flex items-center justify-center mb-4 group-hover:bg-gold-500/20 transition-colors">
+                        <i data-lucide="briefcase" class="w-6 h-6 text-gold-500"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-cream-100 mb-2">Corporate Events</h3>
+                    <p class="text-sm text-cream-400 font-light leading-relaxed">Impressive corporate gatherings with premium facilities and bespoke service.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="py-24 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="reveal inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-4">
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+                Why Choose Us
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+            </span>
+            <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-medium tracking-tight mb-4">
+                The Chilli Barn <span class="text-gold-500">Difference</span>
+            </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="reveal reveal-delay-1 glass-card rounded-2xl p-8 text-center hover-lift group cursor-pointer">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 group-hover:border-gold-500/30 transition-all">
+                    <i data-lucide="mountain-snow" class="w-8 h-8 text-gold-500"></i>
+                </div>
+                <h3 class="font-serif text-lg font-medium text-cream-100 mb-3">Scenic Views</h3>
+                <p class="text-sm text-cream-500 font-light leading-relaxed">Breathtaking countryside panoramas that provide a stunning natural backdrop.</p>
+            </div>
+
+            <div class="reveal reveal-delay-2 glass-card rounded-2xl p-8 text-center hover-lift group cursor-pointer">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 group-hover:border-gold-500/30 transition-all">
+                    <i data-lucide="palette" class="w-8 h-8 text-gold-500"></i>
+                </div>
+                <h3 class="font-serif text-lg font-medium text-cream-100 mb-3">Fully Customisable</h3>
+                <p class="text-sm text-cream-500 font-light leading-relaxed">Every detail tailored to your unique vision, from décor to dining to entertainment.</p>
+            </div>
+
+            <div class="reveal reveal-delay-3 glass-card rounded-2xl p-8 text-center hover-lift group cursor-pointer">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 group-hover:border-gold-500/30 transition-all">
+                    <i data-lucide="chef-hat" class="w-8 h-8 text-gold-500"></i>
+                </div>
+                <h3 class="font-serif text-lg font-medium text-cream-100 mb-3">Premium Catering</h3>
+                <p class="text-sm text-cream-500 font-light leading-relaxed">Michelin-trained chefs crafting exquisite menus using locally sourced ingredients.</p>
+            </div>
+
+            <div class="reveal reveal-delay-4 glass-card rounded-2xl p-8 text-center hover-lift group cursor-pointer">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 group-hover:border-gold-500/30 transition-all">
+                    <i data-lucide="clipboard-check" class="w-8 h-8 text-gold-500"></i>
+                </div>
+                <h3 class="font-serif text-lg font-medium text-cream-100 mb-3">Expert Planners</h3>
+                <p class="text-sm text-cream-500 font-light leading-relaxed">Dedicated event coordinators ensuring seamless execution from start to finish.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section id="gallery" class="py-24 md:py-32 bg-dark-800 relative">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,169,110,0.04),transparent_60%)]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <span class="reveal inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-4">
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+                Gallery
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+            </span>
+            <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-medium tracking-tight mb-4">
+                Moments of <span class="text-gold-500">Beauty</span>
+            </h2>
+            <p class="reveal reveal-delay-2 text-cream-500 font-light max-w-2xl mx-auto">
+                A glimpse into the magical celebrations hosted at The Chilli Barn.
+            </p>
+        </div>
+
+        <!-- Masonry Grid -->
+        <div class="reveal reveal-delay-2 columns-2 md:columns-3 gap-4 space-y-4">
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/wedding-decor-flowers/1200/800.jpg">
+                <img src="https://picsum.photos/seed/wedding-decor-flowers/600/400.jpg" alt="Wedding Decor" class="w-full rounded-xl">
+            </div>
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/barn-interior-lights/1200/1600.jpg">
+                <img src="https://picsum.photos/seed/barn-interior-lights/600/800.jpg" alt="Barn Interior" class="w-full rounded-xl">
+            </div>
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/couple-sunset-field/1200/800.jpg">
+                <img src="https://picsum.photos/seed/couple-sunset-field/600/400.jpg" alt="Couple at Sunset" class="w-full rounded-xl">
+            </div>
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/wedding-table-setup/1200/1200.jpg">
+                <img src="https://picsum.photos/seed/wedding-table-setup/600/600.jpg" alt="Table Setup" class="w-full rounded-xl">
+            </div>
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/bridal-bouquet-detail/1200/1600.jpg">
+                <img src="https://picsum.photos/seed/bridal-bouquet-detail/600/800.jpg" alt="Bridal Bouquet" class="w-full rounded-xl">
+            </div>
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/outdoor-ceremony-aisle/1200/800.jpg">
+                <img src="https://picsum.photos/seed/outdoor-ceremony-aisle/600/400.jpg" alt="Ceremony Aisle" class="w-full rounded-xl">
+            </div>
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/fairy-lights-evening/1200/1200.jpg">
+                <img src="https://picsum.photos/seed/fairy-lights-evening/600/600.jpg" alt="Fairy Lights" class="w-full rounded-xl">
+            </div>
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/wedding-cake-elegant/1200/1600.jpg">
+                <img src="https://picsum.photos/seed/wedding-cake-elegant/600/800.jpg" alt="Wedding Cake" class="w-full rounded-xl">
+            </div>
+            <div class="gallery-item break-inside-avoid img-zoom rounded-xl overflow-hidden cursor-pointer" data-src="https://picsum.photos/seed/garden-party-venue/1200/800.jpg">
+                <img src="https://picsum.photos/seed/garden-party-venue/600/400.jpg" alt="Garden Party" class="w-full rounded-xl">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4">
+    <button id="lightboxClose" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors z-10">
+        <i data-lucide="x" class="w-6 h-6 text-white"></i>
+    </button>
+    <button id="lightboxPrev" class="absolute left-4 md:left-8 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors z-10">
+        <i data-lucide="chevron-left" class="w-6 h-6 text-white"></i>
+    </button>
+    <button id="lightboxNext" class="absolute right-4 md:right-8 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors z-10">
+        <i data-lucide="chevron-right" class="w-6 h-6 text-white"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[85vh] rounded-xl object-contain">
+</div>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(201,169,110,0.04),transparent_60%)]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <span class="reveal inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-4">
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+                Testimonials
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+            </span>
+            <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-medium tracking-tight mb-4">
+                Love <span class="text-gold-500">Stories</span>
+            </h2>
+        </div>
+
+        <!-- Carousel -->
+        <div class="reveal reveal-delay-2 relative max-w-4xl mx-auto">
+            <div class="overflow-hidden rounded-2xl">
+                <div id="testimonialTrack" class="testimonial-track flex">
+                    <!-- Testimonial 1 -->
+                    <div class="w-full flex-shrink-0">
+                        <div class="glass-card rounded-2xl p-8 md:p-12 text-center">
+                            <div class="flex justify-center mb-6">
+                                <i data-lucide="quote" class="w-10 h-10 text-gold-500/30"></i>
+                            </div>
+                            <p class="font-serif text-lg md:text-xl text-cream-200 leading-relaxed mb-8 italic">
+                                "The Chilli Barn exceeded every expectation we had. From the moment we arrived, the team made us feel like royalty. Our guests are still talking about how magical the evening was. Truly the best decision we ever made."
+                            </p>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://picsum.photos/seed/couple-test-1/100/100.jpg" alt="Sarah & James" class="w-14 h-14 rounded-full object-cover border-2 border-gold-500/30">
+                            </div>
+                            <h4 class="font-serif text-cream-100 font-medium">Sarah & James Thompson</h4>
+                            <p class="text-sm text-gold-500 mt-1">Married June 2024</p>
+                            <div class="flex justify-center gap-1 mt-3">
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="w-full flex-shrink-0">
+                        <div class="glass-card rounded-2xl p-8 md:p-12 text-center">
+                            <div class="flex justify-center mb-6">
+                                <i data-lucide="quote" class="w-10 h-10 text-gold-500/30"></i>
+                            </div>
+                            <p class="font-serif text-lg md:text-xl text-cream-200 leading-relaxed mb-8 italic">
+                                "We wanted a venue that felt personal and intimate, and The Chilli Barn delivered exactly that. The gardens were immaculate, the food was extraordinary, and the attention to detail was second to none."
+                            </p>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://picsum.photos/seed/couple-test-2/100/100.jpg" alt="Emma & Oliver" class="w-14 h-14 rounded-full object-cover border-2 border-gold-500/30">
+                            </div>
+                            <h4 class="font-serif text-cream-100 font-medium">Emma & Oliver Wright</h4>
+                            <p class="text-sm text-gold-500 mt-1">Married September 2024</p>
+                            <div class="flex justify-center gap-1 mt-3">
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="w-full flex-shrink-0">
+                        <div class="glass-card rounded-2xl p-8 md:p-12 text-center">
+                            <div class="flex justify-center mb-6">
+                                <i data-lucide="quote" class="w-10 h-10 text-gold-500/30"></i>
+                            </div>
+                            <p class="font-serif text-lg md:text-xl text-cream-200 leading-relaxed mb-8 italic">
+                                "From the initial viewing to the last dance, every single moment was perfect. The barn looked absolutely stunning with the fairy lights and florals. We couldn't have asked for a more perfect day."
+                            </p>
+                            <div class="flex justify-center mb-4">
+                                <img src="https://picsum.photos/seed/couple-test-3/100/100.jpg" alt="Lauren & Tom" class="w-14 h-14 rounded-full object-cover border-2 border-gold-500/30">
+                            </div>
+                            <h4 class="font-serif text-cream-100 font-medium">Lauren & Tom Harris</h4>
+                            <p class="text-sm text-gold-500 mt-1">Married May 2024</p>
+                            <div class="flex justify-center gap-1 mt-3">
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                                <i data-lucide="star" class="w-4 h-4 text-gold-500 fill-gold-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Controls -->
+            <div class="flex items-center justify-center gap-4 mt-8">
+                <button id="testPrev" class="w-12 h-12 rounded-full border border-gold-500/20 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition-all">
+                    <i data-lucide="chevron-left" class="w-5 h-5 text-gold-500"></i>
+                </button>
+                <div class="flex gap-2" id="testDots">
+                    <button class="test-dot w-3 h-3 rounded-full bg-gold-500 transition-all" data-index="0"></button>
+                    <button class="test-dot w-3 h-3 rounded-full bg-gold-500/20 hover:bg-gold-500/40 transition-all" data-index="1"></button>
+                    <button class="test-dot w-3 h-3 rounded-full bg-gold-500/20 hover:bg-gold-500/40 transition-all" data-index="2"></button>
+                </div>
+                <button id="testNext" class="w-12 h-12 rounded-full border border-gold-500/20 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition-all">
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-gold-500"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== PRICING ========== -->
+<section id="pricing" class="py-24 md:py-32 bg-dark-800 relative">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.04),transparent_60%)]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <span class="reveal inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-4">
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+                Pricing
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+            </span>
+            <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-medium tracking-tight mb-4">
+                Wedding <span class="text-gold-500">Packages</span>
+            </h2>
+            <p class="reveal reveal-delay-2 text-cream-500 font-light max-w-2xl mx-auto">
+                Choose the package that suits your celebration. All packages can be customised to your needs.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 items-center">
+            <!-- Silver -->
+            <div class="reveal reveal-delay-1 glass-card rounded-2xl p-8 hover-lift">
+                <div class="text-center mb-8">
+                    <span class="inline-block text-xs uppercase tracking-[0.25em] text-cream-500 mb-3">Silver</span>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span class="font-serif text-4xl font-semibold text-cream-100">£4,500</span>
+                    </div>
+                    <p class="text-sm text-cream-500 mt-2">Starting from</p>
+                </div>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Venue hire for 8 hours</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Up to 100 guests</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Bridal suite access</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Basic table settings</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">On-site parking</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="minus" class="w-5 h-5 text-cream-700 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-600">Catering not included</span>
+                    </div>
+                </div>
+                <a href="#contact" class="btn-gold block text-center border border-gold-500/40 text-gold-500 px-6 py-3.5 rounded-full text-sm font-medium hover:bg-gold-500 hover:text-dark-900 transition-all">
+                    Book Now
+                </a>
+            </div>
+
+            <!-- Gold (Highlighted) -->
+            <div class="reveal reveal-delay-2 relative md:-mt-4 md:mb-[-16px]">
+                <div class="glass-card rounded-2xl p-8 border-gold-500/30 pricing-highlight hover-lift relative z-10 bg-dark-700">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold-500 text-dark-900 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider">
+                        Most Popular
+                    </div>
+                    <div class="text-center mb-8 mt-2">
+                        <span class="inline-block text-xs uppercase tracking-[0.25em] text-gold-500 mb-3">Gold</span>
+                        <div class="flex items-baseline justify-center gap-1">
+                            <span class="font-serif text-4xl font-semibold text-gold-400">£8,500</span>
+                        </div>
+                        <p class="text-sm text-cream-500 mt-2">Starting from</p>
+                    </div>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                            <span class="text-sm text-cream-300">Venue hire for 12 hours</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                            <span class="text-sm text-cream-300">Up to 200 guests</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                            <span class="text-sm text-cream-300">Premium catering included</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                            <span class="text-sm text-cream-300">Floral arrangements</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                            <span class="text-sm text-cream-300">DJ & sound system</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                            <span class="text-sm text-cream-300">Event coordinator</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn-gold block text-center bg-gold-500 text-dark-900 px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-gold-400 transition-all">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Platinum -->
+            <div class="reveal reveal-delay-3 glass-card rounded-2xl p-8 hover-lift">
+                <div class="text-center mb-8">
+                    <span class="inline-block text-xs uppercase tracking-[0.25em] text-cream-500 mb-3">Platinum</span>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span class="font-serif text-4xl font-semibold text-cream-100">£15,000</span>
+                    </div>
+                    <p class="text-sm text-cream-500 mt-2">Starting from</p>
+                </div>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Exclusive full-day venue hire</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Up to 300 guests</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Michelin-standard catering</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Luxury florals & décor</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Live band & entertainment</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-300">Overnight accommodation</span>
+                    </div>
+                </div>
+                <a href="#contact" class="btn-gold block text-center border border-gold-500/40 text-gold-500 px-6 py-3.5 rounded-full text-sm font-medium hover:bg-gold-500 hover:text-dark-900 transition-all">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== EVENTS / EXPERIENCES ========== -->
+<section id="events" class="py-24 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="reveal inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-4">
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+                Experiences
+                <span class="w-8 h-[1px] bg-gold-500"></span>
+            </span>
+            <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-medium tracking-tight mb-4">
+                Unforgettable <span class="text-gold-500">Events</span>
+            </h2>
+        </div>
+
+        <!-- Horizontal scroll -->
+        <div class="reveal reveal-delay-2 flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide" style="-ms-overflow-style: none; scrollbar-width: none;">
+            <!-- Event 1 -->
+            <div class="flex-shrink-0 w-[320px] md:w-[380px] snap-start group">
+                <div class="img-zoom rounded-2xl overflow-hidden h-[450px] relative cursor-pointer">
+                    <img src="https://picsum.photos/seed/wedding-event-elegant/800/1000.jpg" alt="Weddings" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 via-dark-900/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold-500">Most Popular</span>
+                        <h3 class="font-serif text-2xl font-medium text-cream-100 mt-2">Weddings</h3>
+                        <p class="text-sm text-cream-400 mt-2 font-light">Your perfect day deserves the perfect setting.</p>
+                        <div class="mt-4 flex items-center gap-2 text-gold-500 text-sm font-medium group-hover:gap-3 transition-all">
+                            Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="flex-shrink-0 w-[320px] md:w-[380px] snap-start group">
+                <div class="img-zoom rounded-2xl overflow-hidden h-[450px] relative cursor-pointer">
+                    <img src="https://picsum.photos/seed/engagement-party-romantic/800/1000.jpg" alt="Engagement Parties" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 via-dark-900/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold-500">Celebrate Love</span>
+                        <h3 class="font-serif text-2xl font-medium text-cream-100 mt-2">Engagement Parties</h3>
+                        <p class="text-sm text-cream-400 mt-2 font-light">Begin your journey with an unforgettable celebration.</p>
+                        <div class="mt-4 flex items-center gap-2 text-gold-500 text-sm font-medium group-hover:gap-3 transition-all">
+                            Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="flex-shrink-0 w-[320px] md:w-[380px] snap-start group">
+                <div class="img-zoom rounded-2xl overflow-hidden h-[450px] relative cursor-pointer">
+                    <img src="https://picsum.photos/seed/private-dining-luxury/800/1000.jpg" alt="Private Dining" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 via-dark-900/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold-500">Exclusive</span>
+                        <h3 class="font-serif text-2xl font-medium text-cream-100 mt-2">Private Dining</h3>
+                        <p class="text-sm text-cream-400 mt-2 font-light">Intimate gastronomic experiences in stunning surroundings.</p>
+                        <div class="mt-4 flex items-center gap-2 text-gold-500 text-sm font-medium group-hover:gap-3 transition-all">
+                            Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="flex-shrink-0 w-[320px] md:w-[380px] snap-start group">
+                <div class="img-zoom rounded-2xl overflow-hidden h-[450px] relative cursor-pointer">
+                    <img src="https://picsum.photos/seed/corporate-gala-evening/800/1000.jpg" alt="Corporate Galas" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 via-dark-900/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-xs uppercase tracking-[0.2em] text-gold-500">Prestigious</span>
+                        <h3 class="font-serif text-2xl font-medium text-cream-100 mt-2">Corporate Galas</h3>
+                        <p class="text-sm text-cream-400 mt-2 font-light">Impress clients and teams with an extraordinary event.</p>
+                        <div class="mt-4 flex items-center gap-2 text-gold-500 text-sm font-medium group-hover:gap-3 transition-all">
+                            Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CTA SECTION ========== -->
+<section class="relative py-32 md:py-40 overflow-hidden">
+    <div class="absolute inset-0 parallax-section" style="background-image: url('https://picsum.photos/seed/romantic-sunset-venue/1920/800.jpg');">
+    </div>
+    <div class="absolute inset-0 bg-dark-900/75"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-dark-900/50"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+        <div class="reveal">
+            <i data-lucide="heart" class="w-10 h-10 text-gold-500 mx-auto mb-6"></i>
+        </div>
+        <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6">
+            Let's Create Your<br><span class="gold-shimmer">Perfect Day</span>
+        </h2>
+        <p class="reveal reveal-delay-2 text-lg text-cream-400 font-light mb-10 max-w-xl mx-auto">
+            Your dream wedding is just a conversation away. Book a private viewing and let us bring your vision to life.
+        </p>
+        <a href="#contact" class="reveal reveal-delay-3 btn-gold inline-flex items-center gap-3 bg-gold-500 text-dark-900 px-10 py-4 rounded-full text-base font-semibold hover:bg-gold-400 transition-all">
+            Book a Visit
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+    </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="py-24 md:py-32 bg-dark-800 relative">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(201,169,110,0.04),transparent_60%)]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16">
+            <!-- Info -->
+            <div>
+                <span class="reveal inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-500 mb-4">
+                    <span class="w-8 h-[1px] bg-gold-500"></span>
+                    Get in Touch
+                </span>
+                <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-5xl font-medium tracking-tight mb-6">
+                    Start Your <span class="text-gold-500">Journey</span>
+                </h2>
+                <div class="reveal reveal-delay-2 gold-line mb-8"></div>
+                <p class="reveal reveal-delay-2 text-cream-400 font-light leading-relaxed mb-10">
+                    We'd love to hear about your plans. Fill in the form or reach out to us directly — our team is ready to help create something extraordinary.
+                </p>
+
+                <div class="space-y-6">
+                    <div class="reveal reveal-delay-3 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-cream-100 mb-1">Location</h4>
+                            <p class="text-sm text-cream-500 font-light">The Chilli Barn, Chilli Lane, Selling, Kent ME13 9PX</p>
+                        </div>
+                    </div>
+                    <div class="reveal reveal-delay-3 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-cream-100 mb-1">Phone</h4>
+                            <p class="text-sm text-cream-500 font-light">+44 (0) 1795 521 111</p>
+                        </div>
+                    </div>
+                    <div class="reveal reveal-delay-4 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="mail" class="w-5 h-5 text-gold-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-cream-100 mb-1">Email</h4>
+                            <p class="text-sm text-cream-500 font-light">enquiries@thechillibarn.co.uk</p>
+                        </div>
+                    </div>
+                    <div class="reveal reveal-delay-4 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/15 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5 text-gold-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-cream-100 mb-1">Viewings</h4>
+                            <p class="text-sm text-cream-500 font-light">Mon – Sat: 10am – 5pm | Sun: By appointment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="reveal reveal-delay-2">
+                <form id="contactForm" class="glass-card rounded-2xl p-8 md:p-10 space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-cream-500 mb-2">First Name</label>
+                            <input type="text" required class="w-full bg-dark-900/60 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-cream-100 placeholder:text-cream-600 focus:outline-none focus:border-gold-500/40 transition-colors" placeholder="Your first name">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-cream-500 mb-2">Last Name</label>
+                            <input type="text" required class="w-full bg-dark-900/60 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-cream-100 placeholder:text-cream-600 focus:outline-none focus:border-gold-500/40 transition-colors" placeholder="Your last name">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cream-500 mb-2">Email</label>
+                        <input type="email" required class="w-full bg-dark-900/60 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-cream-100 placeholder:text-cream-600 focus:outline-none focus:border-gold-500/40 transition-colors" placeholder="your@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cream-500 mb-2">Event Type</label>
+                        <select class="w-full bg-dark-900/60 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-cream-400 focus:outline-none focus:border-gold-500/40 transition-colors appearance-none cursor-pointer">
+                            <option value="">Select event type</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="engagement">Engagement Party</option>
+                            <option value="private">Private Dining</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-cream-500 mb-2">Estimated Date</label>
+                            <input type="date" class="w-full bg-dark-900/60 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-cream-400 focus:outline-none focus:border-gold-500/40 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-cream-500 mb-2">Guest Count</label>
+                            <input type="number" class="w-full bg-dark-900/60 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-cream-100 placeholder:text-cream-600 focus:outline-none focus:border-gold-500/40 transition-colors" placeholder="Approx. number">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-cream-500 mb-2">Message</label>
+                        <textarea rows="4" class="w-full bg-dark-900/60 border border-gold-500/10 rounded-xl px-4 py-3 text-sm text-cream-100 placeholder:text-cream-600 focus:outline-none focus:border-gold-500/40 transition-colors resize-none" placeholder="Tell us about your dream day..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-gold w-full bg-gold-500 text-dark-900 py-4 rounded-full text-sm font-semibold hover:bg-gold-400 transition-all flex items-center justify-center gap-2">
+                        Send Enquiry
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="pt-16 pb-8 border-t border-gold-500/10 relative">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <!-- Col 1: Logo & Description -->
+            <div class="sm:col-span-2 lg:col-span-1">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-full border border-gold-500/40 flex items-center justify-center">
+                        <i data-lucide="flower-2" class="w-5 h-5 text-gold-500"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-semibold text-cream-100">Chilli Barn</span>
+                        <span class="block text-[10px] uppercase tracking-[0.25em] text-gold-500/70">Wedding Venue</span>
+                    </div>
+                </div>
+                <p class="text-sm text-cream-500 font-light leading-relaxed mb-6">
+                    A luxury countryside wedding venue in the heart of Kent, where timeless elegance meets rustic charm.
+                </p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-10 h-10 rounded-full border border-gold-500/15 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition-all">
+                        <i data-lucide="instagram" class="w-4 h-4 text-cream-400"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gold-500/15 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition-all">
+                        <i data-lucide="facebook" class="w-4 h-4 text-cream-400"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gold-500/15 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition-all">
+                        <i data-lucide="twitter" class="w-4 h-4 text-cream-400"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-gold-500/15 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/40 transition-all">
+                        <i data-lucide="youtube" class="w-4 h-4 text-cream-400"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div>
+                <h4 class="font-serif text-cream-100 font-medium mb-5">Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="#home" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Home</a></li>
+                    <li><a href="#about" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">About Us</a></li>
+                    <li><a href="#services" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Weddings</a></li>
+                    <li><a href="#gallery" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Gallery</a></li>
+                    <li><a href="#pricing" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Pricing</a></li>
+                    <li><a href="#contact" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Services -->
+            <div>
+                <h4 class="font-serif text-cream-100 font-medium mb-5">Services</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Wedding Ceremonies</a></li>
+                    <li><a href="#" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Reception Events</a></li>
+                    <li><a href="#" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Private Dining</a></li>
+                    <li><a href="#" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Corporate Events</a></li>
+                    <li><a href="#" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Catering</a></li>
+                    <li><a href="#" class="text-sm text-cream-500 hover:text-gold-500 transition-colors font-light">Floristry</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Contact -->
+            <div>
+                <h4 class="font-serif text-cream-100 font-medium mb-5">Contact</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-gold-500 flex-shrink-0 mt-0.5"></i>
+                        <span class="text-sm text-cream-500 font-light">Chilli Lane, Selling, Kent ME13 9PX</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-500 font-light">+44 (0) 1795 521 111</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-gold-500 flex-shrink-0"></i>
+                        <span class="text-sm text-cream-500 font-light">enquiries@thechillibarn.co.uk</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gold-500/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-cream-600 font-light">&copy; 2025 The Chilli Barn. All rights reserved. Developed By <a href="https://techyora.in/" style="color:orange;"> Techyora </a></p>
+            <div class="flex gap-6">
+                <a href="#" class="text-xs text-cream-600 hover:text-gold-500 transition-colors font-light">Privacy Policy</a>
+                <a href="#" class="text-xs text-cream-600 hover:text-gold-500 transition-colors font-light">Terms of Service</a>
+                <a href="#" class="text-xs text-cream-600 hover:text-gold-500 transition-colors font-light">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== FLOATING BUTTONS ========== -->
+<div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+    <a href="https://wa.me/441795521111" target="_blank" class="w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg hover:scale-110 transition-transform" title="WhatsApp">
+        <i data-lucide="message-circle" class="w-6 h-6 text-white"></i>
+    </a>
+    <a href="https://instagram.com" target="_blank" class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 flex items-center justify-center shadow-lg hover:scale-110 transition-transform" title="Instagram">
+        <i data-lucide="instagram" class="w-6 h-6 text-white"></i>
+    </a>
+    <a href="tel:+441795521111" class="w-14 h-14 rounded-full bg-gold-500 flex items-center justify-center shadow-lg hover:scale-110 transition-transform" title="Call Us">
+        <i data-lucide="phone" class="w-6 h-6 text-dark-900"></i>
+    </a>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div id="toast" class="toast fixed bottom-24 left-1/2 -translate-x-1/2 z-50 glass-card rounded-xl px-6 py-4 flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+        <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+    </div>
+    <p class="text-sm text-cream-200">Your enquiry has been sent successfully!</p>
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+    // Initialize Lucide
+    lucide.createIcons();
+
+    // ===== HEADER SCROLL =====
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const scroll = window.scrollY;
+        if (scroll > 50) {
+            header.classList.add('glass-dark');
+            header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+        } else {
+            header.classList.remove('glass-dark');
+            header.style.boxShadow = 'none';
+        }
+        lastScroll = scroll;
+    });
+
+    // ===== MOBILE MENU =====
+    const menuBtn = document.getElementById('menuBtn');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function openMenu() {
+        mobileMenu.classList.add('open');
+        mobileOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+        mobileMenu.classList.remove('open');
+        mobileOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    menuBtn.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    mobileOverlay.addEventListener('click', closeMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+    // ===== SCROLL REVEAL =====
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ===== TESTIMONIAL CAROUSEL =====
+    const track = document.getElementById('testimonialTrack');
+    const dots = document.querySelectorAll('.test-dot');
+    const prevBtn = document.getElementById('testPrev');
+    const nextBtn = document.getElementById('testNext');
+    let currentSlide = 0;
+    const totalSlides = 3;
+    let autoSlideInterval;
+
+    function goToSlide(index) {
+        currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('bg-gold-500', i === currentSlide);
+            dot.classList.toggle('bg-gold-500/20', i !== currentSlide);
+        });
+    }
+
+    prevBtn.addEventListener('click', () => { goToSlide(currentSlide - 1); resetAutoSlide(); });
+    nextBtn.addEventListener('click', () => { goToSlide(currentSlide + 1); resetAutoSlide(); });
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => { goToSlide(parseInt(dot.dataset.index)); resetAutoSlide(); });
+    });
+
+    function startAutoSlide() { autoSlideInterval = setInterval(() => goToSlide(currentSlide + 1), 5000); }
+    function resetAutoSlide() { clearInterval(autoSlideInterval); startAutoSlide(); }
+    startAutoSlide();
+
+    // ===== GALLERY LIGHTBOX =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    let currentGalleryIndex = 0;
+    const gallerySrcs = Array.from(galleryItems).map(item => item.dataset.src);
+
+    function openLightbox(index) {
+        currentGalleryIndex = index;
+        lightboxImg.src = gallerySrcs[index];
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function navigateLightbox(dir) {
+        currentGalleryIndex = ((currentGalleryIndex + dir) % gallerySrcs.length + gallerySrcs.length) % gallerySrcs.length;
+        lightboxImg.src = gallerySrcs[currentGalleryIndex];
+    }
+
+    galleryItems.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+    lightboxNext.addEventListener('click', () => navigateLightbox(1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+
+    // ===== CONTACT FORM =====
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Show toast
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+        contactForm.reset();
+    });
+
+    // ===== SMOOTH SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const offset = 80;
+                const pos = target.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top: pos, behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
